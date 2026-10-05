@@ -134,6 +134,11 @@ Data and access → Activity → Steps → Delete.
 
 ## Known limitations
 
+On Android 13 and below, if Health Connect's permission screen closes the moment
+it opens when you tap grant, that's a known bug in its Traditional Chinese
+version, not in Treadless. Switch your phone's system language to English, grant
+access, then switch back. The app shows the same advice when this happens.
+
 Write too many steps at once and some apps reading Health Connect will ignore
 the record. A manual write covers at most 60 seconds, so tapping 10,000 claims
 ten thousand steps inside a minute. Google Fit did not count records like that

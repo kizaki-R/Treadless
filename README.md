@@ -113,6 +113,10 @@ Health Connect 的 `StepsRecord` 與 `DistanceRecord`，沒有別的。
 
 ## 已知限制
 
+Android 13 以下按授權時，如果 Health Connect 的授權頁一打開就閃退，那是它繁體中文版的
+已知問題，不是 Treadless 的。請暫時把手機的系統語言切成英文，授權完再切回來；
+App 遇到這種情況也會跳出同樣的提示。
+
 一次寫入太多步數時，有些讀取 Health Connect 的 App 會忽略那筆紀錄。手動模式的每筆
 紀錄最多涵蓋 60 秒，所以按下 10,000 等於宣稱一分鐘內走了一萬步。實測 Google Fit
 不會把這種紀錄算進它的步數，但不是每個 App 都這樣，有的照收。自動模式沒有這個問題，

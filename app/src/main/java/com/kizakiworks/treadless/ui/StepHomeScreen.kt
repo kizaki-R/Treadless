@@ -202,6 +202,8 @@ fun StepHomeScreen() {
     val notifLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission(),
     ) { granted -> notifOk = granted }
+    // 14+ 開設定頁、13 以下走權限請求（issue #1），見 rememberHealthConnectAccess
+    val requestHcAccess = rememberHealthConnectAccess { granted -> if (granted) hasPermission = true }
 
     // 每 2 秒對帳一次真實狀態。開關以服務的記憶體旗標為準：程序被殺（閃退/系統回收/
     // 超時）時 prefs 會殘留 enabled=true，回到畫面必須照真實生死顯示，死了就連動關 Fit。
@@ -236,7 +238,7 @@ fun StepHomeScreen() {
         }
         when {
             sdkStatus != HealthConnectClient.SDK_AVAILABLE -> HealthConnectManager.openInstall(context)
-            !hasPermission -> HealthConnectManager.openSettings(context)
+            !hasPermission -> requestHcAccess()
             else -> {
                 StepTestStore.setEnabled(context, true)
                 StepTestService.start(context)
@@ -296,7 +298,7 @@ fun StepHomeScreen() {
                 return
             }
             !hasPermission -> {
-                HealthConnectManager.openSettings(context)
+                requestHcAccess()
                 return
             }
         }
@@ -343,7 +345,7 @@ fun StepHomeScreen() {
                 if (sdkStatus != HealthConnectClient.SDK_AVAILABLE) {
                     HealthConnectManager.openInstall(context)
                 } else if (!hasPermission) {
-                    HealthConnectManager.openSettings(context)
+                    requestHcAccess()
                 }
             },
             onLanguageClick = { dialog = StepDialog.Language },
@@ -447,7 +449,7 @@ fun StepHomeScreen() {
             notifOk = notifOk,
             batteryOk = batteryOk,
             onInstallHc = { HealthConnectManager.openInstall(context) },
-            onGrantHc = { HealthConnectManager.openSettings(context) },
+            onGrantHc = { requestHcAccess() },
             onGrantNotif = {
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                     notifLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
@@ -1686,7 +1688,7 @@ private fun RoundIconButton(
  * 所以所有彈窗一律走這個。
  */
 @Composable
-private fun AppDialog(
+internal fun AppDialog(
     title: String,
     onDismiss: () -> Unit,
     buttons: @Composable RowScope.() -> Unit,

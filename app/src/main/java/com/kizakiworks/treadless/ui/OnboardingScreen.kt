@@ -98,6 +98,8 @@ fun OnboardingScreen(onFinish: () -> Unit) {
     val notifLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission(),
     ) { granted -> notifOk = granted }
+    // 14+ 開設定頁、13 以下走權限請求（issue #1），見 rememberHealthConnectAccess
+    val requestHcAccess = rememberHealthConnectAccess { granted -> if (granted) hasHc = true }
     LaunchedEffect(Unit) {
         while (true) {
             sdkStatus = HealthConnectManager.sdkStatus(context)
@@ -191,7 +193,7 @@ fun OnboardingScreen(onFinish: () -> Unit) {
                     }
                     page == 2 && !hasHc -> {
                         primaryLabel = stringResource(R.string.ob_hc_grant_btn)
-                        primaryAction = { HealthConnectManager.openSettings(context) }
+                        primaryAction = requestHcAccess
                         secondaryLabel = stringResource(R.string.action_later)
                         secondaryAction = { next() }
                     }

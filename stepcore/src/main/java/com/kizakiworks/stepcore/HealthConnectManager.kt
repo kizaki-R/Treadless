@@ -3,6 +3,7 @@ package com.kizakiworks.stepcore
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
 import androidx.health.connect.client.HealthConnectClient
 import androidx.health.connect.client.permission.HealthPermission
 import androidx.health.connect.client.records.DistanceRecord
@@ -82,12 +83,25 @@ object HealthConnectManager {
     }
 
     /**
+     * Health Connect 的「應用程式權限」清單，會不會列出只在 manifest 宣告、
+     * 但從沒請求過權限的 App。決定授權按鈕該開設定頁還是走權限請求。
+     *
+     * - Android 14+：HC 內建在系統，有宣告就列出 → 開設定頁即可。
+     * - Android 13 以下：HC 是獨立 App，**只列出請求過權限的 App**。只開設定頁的話
+     *   清單裡沒有 Treadless、使用者無處授權（issue #1，vivo / Android 12 回報）。
+     */
+    fun settingsListsDeclaredApps(): Boolean =
+        Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE
+
+    /**
      * 開 Health Connect 設定首頁讓使用者手動授權。
      *
-     * 【雷】不要改用 `PermissionController` 的 in-app 權限請求：繁體中文語系下
-     * HC 自己的權限頁會崩（RequestPermissionHeaderPreference.convertTextViewIntoLink →
+     * 【雷】Android 14+ 不要改用 `PermissionController` 的 in-app 權限請求：繁體中文
+     * 語系下 HC 自己的權限頁會崩（RequestPermissionHeaderPreference.convertTextViewIntoLink →
      * IndexOutOfBoundsException: setSpan(-1...)），是 HC 的本地化 bug，不是我們的錯。
-     * 走設定頁已實測不崩。
+     * 走設定頁已實測不崩。2026-10-05 在 Android 16（HC controller v16）重測，**仍會崩**；
+     * 同一流程把系統語言切成英文則完全正常，授權結果也正確傳回。
+     * 13 以下沒得選，只能走請求流程，見 [settingsListsDeclaredApps]。
      */
     fun openSettings(context: Context) {
         val opened = runCatching {
