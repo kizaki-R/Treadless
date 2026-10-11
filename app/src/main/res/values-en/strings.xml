@@ -59,8 +59,8 @@
     <string name="setup_distance">Distance is enabled, but access isn\'t granted — only steps will be written</string>
     <string name="setup_notif">Notifications are off — you won\'t see progress, and Android may stop the service</string>
     <string name="setup_battery">Battery usage isn\'t set to Unrestricted — long sessions may be interrupted</string>
-    <string name="hc_grant_hint_title">Access not granted?</string>
-    <string name="hc_grant_hint_body">If Health Connect\'s permission screen closes the moment it opens, that\'s a known bug in its Traditional Chinese version. Switch your phone\'s system language to English for a moment, tap grant again, then switch back.</string>
+    <string name="hc_no_response_title">Health Connect didn\'t respond</string>
+    <string name="hc_no_response_body">The permission screen didn\'t open. Update Health Connect to the latest version and try again.</string>
 
     <string name="card_write_settings">Writing settings</string>
     <string name="row_rate">Steps per minute</string>

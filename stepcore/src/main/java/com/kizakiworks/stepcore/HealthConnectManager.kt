@@ -89,6 +89,8 @@ object HealthConnectManager {
      * - Android 14+：HC 內建在系統，有宣告就列出 → 開設定頁即可。
      * - Android 13 以下：HC 是獨立 App，**只列出請求過權限的 App**。只開設定頁的話
      *   清單裡沒有 Treadless、使用者無處授權（issue #1，vivo / Android 12 回報）。
+     *   請求要被受理，manifest 還得有 `androidx.health.ACTION_SHOW_PERMISSIONS_RATIONALE`
+     *   ——1.0.2 寫錯了名字，HC 收到請求 0.4 秒就自己關掉（1.0.3 修正，Android 13 模擬器實測）。
      */
     fun settingsListsDeclaredApps(): Boolean =
         Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE

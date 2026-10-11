@@ -26,9 +26,12 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-            <!-- Health Connect 權限說明（Android 13 以下） -->
+            <!-- Health Connect 權限說明（Android 13 以下）。
+                 【雷】action 必須是 androidx.health.ACTION_SHOW_PERMISSIONS_RATIONALE（官方文件原文）。
+                 13 以下的 HC App 靠它判斷「這個 App 能不能要權限」：寫錯的話清單裡不會出現
+                 Treadless，請求也不會被受理（issue #1，1.0.2 以前一直寫成錯的名字）。 -->
             <intent-filter>
-                <action android:name="androidx.health.connect.action.SHOW_PERMISSIONS_RATIONALE" />
+                <action android:name="androidx.health.ACTION_SHOW_PERMISSIONS_RATIONALE" />
             </intent-filter>
         </activity>
 

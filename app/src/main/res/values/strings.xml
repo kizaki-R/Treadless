@@ -48,8 +48,8 @@
     <string name="setup_notif">尚未允許通知，掛機時看不到進度也容易被系統收掉</string>
     <string name="setup_battery">電池用量未設為「無限制」，長時間掛機會被凍結</string>
     <!-- Android 13 以下走權限請求失敗時的提示（issue #1）。HC 崩潰與使用者取消分不出來，所以用條件句 -->
-    <string name="hc_grant_hint_title">沒有授權成功？</string>
-    <string name="hc_grant_hint_body">如果 Health Connect 的授權頁一打開就閃退，那是它繁體中文版的已知問題。請暫時把手機的系統語言改成英文，回來再按一次授權，完成後再改回中文。</string>
+    <string name="hc_no_response_title">Health Connect 沒有回應</string>
+    <string name="hc_no_response_body">授權頁沒有打開。請把 Health Connect 更新到最新版，再試一次。</string>
 
     <!-- 寫入設定卡 -->
     <string name="card_write_settings">寫入設定</string>

@@ -24,7 +24,7 @@
     <queries>
         <package android:name="com.google.android.apps.healthdata" />
         <intent>
-            <action android:name="androidx.health.connect.action.SHOW_PERMISSIONS_RATIONALE" />
+            <action android:name="androidx.health.ACTION_SHOW_PERMISSIONS_RATIONALE" />
         </intent>
         <intent>
             <action android:name="android.intent.action.MAIN" />
