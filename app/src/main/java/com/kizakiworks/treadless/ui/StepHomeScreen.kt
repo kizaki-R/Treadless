@@ -579,7 +579,9 @@ fun StepHomeScreen() {
             }
         }
 
-        // 讓最後一張卡不要被底部懸浮模式條蓋住
+        AppFooter()
+
+        // 讓頁尾藥丸不要被底部懸浮模式條蓋住
         Spacer(modifier = Modifier.height(96.dp))
     }
 

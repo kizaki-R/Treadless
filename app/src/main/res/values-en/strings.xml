@@ -169,4 +169,8 @@
     <string name="ob_battery_btn">Open battery settings</string>
     <string name="ob_start">Get started</string>
     <string name="ob_start_anyway">Start anyway</string>
+    <string name="footer_author">By kizaki-R</string>
+    <string name="footer_github_desc">Open the GitHub repository</string>
+    <string name="footer_releases_desc">Check GitHub for updates</string>
+    <string name="footer_author_desc">Open the author\'s GitHub profile</string>
 </resources>

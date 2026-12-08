@@ -35,6 +35,16 @@ Point this at a service that rewards step counts and you **may be breaking that
 service's terms of use**. The more implausible your numbers, the more obvious it
 is, and if the account gets actioned that's on you.
 
+### Disclaimer
+
+Treadless is an independent tool. It is not affiliated with Nintendo, Pikmin
+Bloom or the game's operators. Pikmin Bloom is a trademark of its respective
+owners.
+
+Writing steps may break the terms of other apps or services. Use it at your own
+risk. The author is not responsible for account bans, data problems or other
+consequences.
+
 ---
 
 ## Features

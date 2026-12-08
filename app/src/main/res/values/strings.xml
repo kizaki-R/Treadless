@@ -166,4 +166,8 @@
     <string name="ob_battery_btn">前往電池設定</string>
     <string name="ob_start">開始使用</string>
     <string name="ob_start_anyway">先開始使用</string>
+    <string name="footer_author">作者 · kizaki-R</string>
+    <string name="footer_github_desc">開啟 GitHub 專案頁面</string>
+    <string name="footer_releases_desc">開啟 GitHub 版本更新頁面</string>
+    <string name="footer_author_desc">開啟作者 GitHub 個人頁面</string>
 </resources>
