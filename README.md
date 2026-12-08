@@ -51,7 +51,7 @@ Health Connect 的 `StepsRecord` 與 `DistanceRecord`，沒有別的。
 
 | 項目 | 版本 |
 |---|---|
-| Android | 8.0（API 26）以上 |
+| Android | 9（API 28）以上 |
 | [Health Connect](https://play.google.com/store/apps/details?id=com.google.android.apps.healthdata) | 需安裝（Android 14 以上為系統內建） |
 | 玻璃介面的折射與透鏡效果 | Android 13（API 33）以上；以下版本自動降級為半透明玻璃 |
 
@@ -113,9 +113,8 @@ Health Connect 的 `StepsRecord` 與 `DistanceRecord`，沒有別的。
 
 ## 已知限制
 
-Android 13 以下按授權時，如果 Health Connect 的授權頁一打開就閃退，那是它繁體中文版的
-已知問題，不是 Treadless 的。請暫時把手機的系統語言切成英文，授權完再切回來；
-App 遇到這種情況也會跳出同樣的提示。
+Pikmin Bloom 遊戲內註明，要用 Health Connect 當步數來源需要 Android 14 以上。
+Android 13 以下就算 Treadless 寫入成功，遊戲也讀不到。
 
 一次寫入太多步數時，有些讀取 Health Connect 的 App 會忽略那筆紀錄。手動模式的每筆
 紀錄最多涵蓋 60 秒，所以按下 10,000 等於宣稱一分鐘內走了一萬步。實測 Google Fit

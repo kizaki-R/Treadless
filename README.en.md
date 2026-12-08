@@ -63,7 +63,7 @@ The rest:
 
 | | |
 |---|---|
-| Android | 8.0 (API 26) or newer |
+| Android | 9 (API 28) or newer |
 | [Health Connect](https://play.google.com/store/apps/details?id=com.google.android.apps.healthdata) | Required (built into Android 14 and newer) |
 | Refraction and lens effects on the glass UI | Android 13 (API 33) or newer; older versions fall back to plain translucent glass |
 
@@ -134,10 +134,9 @@ Data and access → Activity → Steps → Delete.
 
 ## Known limitations
 
-On Android 13 and below, if Health Connect's permission screen closes the moment
-it opens when you tap grant, that's a known bug in its Traditional Chinese
-version, not in Treadless. Switch your phone's system language to English, grant
-access, then switch back. The app shows the same advice when this happens.
+Pikmin Bloom says in-game that using Health Connect as its step source needs
+Android 14 or newer. On Android 13 and below the game can't see the steps, even
+when Treadless wrote them successfully.
 
 Write too many steps at once and some apps reading Health Connect will ignore
 the record. A manual write covers at most 60 seconds, so tapping 10,000 claims
